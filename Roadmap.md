@@ -48,6 +48,11 @@ flowchart TB
     
     %% Cross compiling with e.g. OpenSSL does not seem to work
     ubuntu-xc[Cross compile on Ubuntu]
+
+    %% For makefiles to work well, targets must produce a file with a name that is known in advance.
+    %% This is one of the things that have made integrating acap-build into make and, presumably,
+    %% other build systems annoying.
+    make[Make compatibility]
     
     ab-bin --> ab-lib
     bypass-ab --> ab-lib
@@ -58,6 +63,7 @@ flowchart TB
     debian --> bypass-ec
     debian --> bypass-mp
     x86 -.-> debian
+    make -.-> debian
     ubuntu -.-> debian
     ubuntu --> ubuntu-xc
     macos -.-> ubuntu
