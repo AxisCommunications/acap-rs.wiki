@@ -1,4 +1,8 @@
-A rough sketch of what I want to do in case you wonder where the project is headed or what contributions would be appreciated.
+This is a rough sketch of what I want to do.
+The intention is that it will:
+- Help users understand what to expect and suggest changes
+- Help would-be contributors identify tasks.
+  Note that other improvements are welcome as well if they fit the larger goals of the project.
 
 ```mermaid
 flowchart TB
@@ -52,9 +56,21 @@ flowchart TB
     %% For makefiles to work well, targets must produce a file with a name that is known in advance.
     %% This is one of the things that have made integrating acap-build into make and, presumably,
     %% other build systems annoying.
+    %% Another source of friction is that the architecture a.k.a target names are different in an
+    %% ACAP context compared to a Cargo context.
     make[Make compatibility]
     
+    117[Don't invalidate Cargo caches]
+    style 117 stroke:DodgerBlue
+
+    %% Checking generated files is clumsy because it depends on having previously made `check_all`.
+    %% It also seems redundant to build all apps three times in CI counting the host workflow.
+    makefile[Streamline makefile]
+    style makefile stroke:GoldenRod
+
     ab-bin --> ab-lib
+    makefile -.-> 117
+    bypass-ab -.-> makefile
     bypass-ab --> ab-lib
     bypass-ec --> bypass-ab
     bypass-mp --> bypass-ab
