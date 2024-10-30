@@ -42,10 +42,26 @@ objective([objective])
 flowchart TB
 %%{init: {"flowchart": {"defaultRenderer": "elk"}} }%%
 
+16[Use float-abi=hard on armv7hf]
+style 16 stroke: GoldenRod
+18[Add related projects section]
+style 18 stroke: GoldenRod
 22[Add metadata broker wrapper and example]
 style 22 stroke: DodgerBlue
+33[Add vapix bindings and example]
+style 33 stroke: DodgerBlue
 46[Add `device-manager` bin and lib crate]
 style 46 stroke: DodgerBlue
+%% One thing that is difficult when starting a new project is establishing an
+%% architecture that will allow the project to continue growing. Currently the
+%% example apps are mostly small and contrived and building anything on top of
+%% them is likely to result in a big bowl of spaghetti.
+52[Architecture example]
+style 52 stroke: GoldenRod
+61[Improve README]
+style 61 stroke: GoldenRod
+80[add certificate management and MQTT APIs]
+style 80 stroke: GoldenRod
 96[Improve mdb]
 style 96 stroke: GoldenRod
 99[Make builds reproducible in dev-container]
@@ -89,6 +105,12 @@ bypass-mp[Bypass manifest2packageconf]
 style bypass-mp stroke: GoldenRod
 schema-validation[Implement schema validation]
 
+%% Currently the template has a minimal example with the expectation that users
+%% prefer to add parts rather than remove them. I don't feel strongly about this
+%% assumption and I'm inclined to use a bigger example; at least this would make
+%% the repository show up as a Rust repository and since most users find us by
+%% browsing GitHub this could be beneficial.
+arch-template[Use architecture example in template]
 lic-template[Use generated license in template]
 
 %% Avoid dependency on external build system like make
@@ -158,7 +180,6 @@ subgraph asu [acap-ssh-utils]
 asu-12[Support for 12.0]
 
 asu-12 -. prio .-> 114
-asu-12 --> axisos-12
 end
 
 subgraph axstorage
@@ -178,7 +199,7 @@ subgraph dm [device-manager]
 dm-12[Support for 12.0]
 
 dm-12 --> 46
-dm-12 --> axisos-12
+dm-12 -. prio .-> asu-12
 end
 
 subgraph larod
@@ -209,6 +230,18 @@ mdb-one --> mdb-publish
 mdb-one --> mdb-stable
 end
 
+subgraph vapix
+vapix-ws[Event streaming over WebSocket]
+style vapix-ws stroke: GoldenRod
+
+80 --> 33
+vapix-ws --> 33
+end
+
+vapix-ws --> vapix-ws-uer(Interested user)
+80 --> 80-user(Interested user)
+asu-12 --> axisos-12
+dm-12 --> axisos-12
 119 --> 99
 119 --> 118
 119 --> 112
@@ -219,15 +252,21 @@ concurrent --> 119
 bypass-ec --> 119
 bypass-mp --> 119
 schema-validation --> 119
+arch-template --> 52
 lic-template --> lic-script
 lic-script -.-> 119
 debian --> bypass-ec
 debian --> bypass-mp
 x86 -. prio .-> debian
 make -. prio .-> debian
+ubuntu -. prio .-> arch-template
+ubuntu -. prio .-> dm-12
+ubuntu -. prio .-> licensekey-one
+ubuntu -. prio .-> axstorage-one
+ubuntu -. prio .-> mdb-one
 ubuntu -.-> debian
 ubuntu --> ubuntu-xc
-ubuntu-. prio .-> npm
+ubuntu-. prio .-> cache
 macos-. prio .-> ubuntu
 %% I think having a consistent naming scheme is helpful for users
 asdk-zero --> crate-names
