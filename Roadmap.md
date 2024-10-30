@@ -244,6 +244,10 @@ asu-12 --> axisos-12
 dm-12 --> axisos-12
 119 --> 99
 119 --> 118
+%% This is needed to refactor the build system and refactoring the build system
+%% is greatly facilitated (enabled?) by being able to test that refactoring does
+%% indeed not affect the output.
+112 -- order --> 99
 119 --> 112
 %% If we want to support loading we probably need to do so before 1.0
 mdb-one -- order --> loading-one
