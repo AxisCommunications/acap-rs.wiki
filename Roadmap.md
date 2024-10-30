@@ -48,6 +48,8 @@ style 22 stroke: DodgerBlue
 style 96 stroke: GoldenRod
 99[fix!: Make builds reproducible in dev-container]
 style 99 stroke: DodgerBlue
+108[feat: Add edge storage wrapper and example]
+style 108 stroke: DodgerBlue
 110["feat(mdb): Add marker for Message"]
 style 110 stroke: GoldenRod
 %% Unlock parallel work.
@@ -147,6 +149,19 @@ maintenance --> ab-bin
 reproducible --> 99
 reproducible --> rfc3127
 
+subgraph axstorage
+axstorage-zero[Publish Edge Storage API 0.y.z]
+axstorage-one[Publish Edge Storage API 1.0]
+axstorage-storage-type[Explore using custom storage type]
+axstorage-safety[Safety audit]
+style axstorage-storage-type stroke: GoldenRod
+
+axstorage-storage-type --> 108
+axstorage-one --> axstorage-storage-type
+axstorage-one --> axstorage-zero
+axstorage-one --> axstorage-safety
+end
+
 subgraph larod
 larod-zero[Publish Machine Learning API 0.y.z]
 larod-one[Publish Machine Learning API 1.0]
@@ -198,6 +213,7 @@ macos-. prio .-> ubuntu
 %% I think having a consistent naming scheme is helpful for users
 asdk-zero --> crate-names
 cab-zero --> crate-names
+axstorage-zero --> crate-names
 larod-zero --> crate-names
 mdb-zero --> crate-names
 loading-one --> loading-zero
