@@ -44,6 +44,8 @@ flowchart TB
 
 22[feat: Add metadata broker wrapper and example]
 style 22 stroke: DodgerBlue
+46[feat: Add `device-manager` bin and lib crate]
+style 46 stroke: DodgerBlue
 96["Improve mdb"]
 style 96 stroke: GoldenRod
 99[fix!: Make builds reproducible in dev-container]
@@ -56,6 +58,8 @@ style 110 stroke: GoldenRod
 %% Reduce merge conflicts.
 112[feat: Factor out acap-build wrapper to lib crate]
 style 112 stroke: DodgerBlue
+114["Warn users that commands may break"]
+style 114 stroke: DodgerBlue
 115["feat(mdb): Improve ergonomics for consumer"]
 style 115 stroke: GoldenRod
 116["feat(mdb): Improve Error"]
@@ -148,6 +152,14 @@ maintenance --> ab-bin
 118 --> 117
 reproducible --> 99
 reproducible --> rfc3127
+axisos-12(Axis OS 12.0 released)
+
+subgraph asu [acap-ssh-utils]
+asu-12[Support for 12.0]
+
+asu-12 -. prio .-> 114
+asu-12 --> axisos-12
+end
 
 subgraph axstorage
 axstorage-zero[Publish Edge Storage API 0.y.z]
@@ -160,6 +172,13 @@ axstorage-storage-type --> 108
 axstorage-one --> axstorage-storage-type
 axstorage-one --> axstorage-zero
 axstorage-one --> axstorage-safety
+end
+
+subgraph dm [device-manager]
+dm-12[Support for 12.0]
+
+dm-12 --> 46
+dm-12 --> axisos-12
 end
 
 subgraph larod
