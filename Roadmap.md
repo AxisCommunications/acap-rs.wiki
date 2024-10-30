@@ -42,33 +42,33 @@ objective([objective])
 flowchart TB
 %%{init: {"flowchart": {"defaultRenderer": "elk"}} }%%
 
-22[feat: Add metadata broker wrapper and example]
+22[Add metadata broker wrapper and example]
 style 22 stroke: DodgerBlue
-46[feat: Add `device-manager` bin and lib crate]
+46[Add `device-manager` bin and lib crate]
 style 46 stroke: DodgerBlue
-96["Improve mdb"]
+96[Improve mdb]
 style 96 stroke: GoldenRod
-99[fix!: Make builds reproducible in dev-container]
+99[Make builds reproducible in dev-container]
 style 99 stroke: DodgerBlue
-108[feat: Add edge storage wrapper and example]
+108[Add edge storage wrapper and example]
 style 108 stroke: DodgerBlue
-110["feat(mdb): Add marker for Message"]
+110[Add marker for Message]
 style 110 stroke: GoldenRod
 %% Unlock parallel work.
 %% Reduce merge conflicts.
-112[feat: Factor out acap-build wrapper to lib crate]
+112[Factor out acap-build wrapper to lib crate]
 style 112 stroke: DodgerBlue
-114["Warn users that commands may break"]
+114[Warn users that commands may break]
 style 114 stroke: DodgerBlue
-115["feat(mdb): Improve ergonomics for consumer"]
+115[Improve ergonomics for consumer]
 style 115 stroke: GoldenRod
-116["feat(mdb): Improve Error"]
+116[Improve Error]
 style 116 stroke: GoldenRod
-117[fix: Don't invalidate Cargo caches]
+117[Don't invalidate Cargo caches]
 style 117 stroke: DodgerBlue
 %% Checking generated files is clumsy because it depends on having previously made `check_all`.
 %% It also seems redundant to build all apps three times in CI counting the host workflow.
-118[chore: Streamline CI]
+118[Streamline CI]
 style 118 stroke: DodgerBlue
 %% Facilitate relocating the SDK
 %% Unlock parallel work.
