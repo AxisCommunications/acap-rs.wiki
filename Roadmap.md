@@ -42,6 +42,8 @@ objective([objective])
 flowchart TB
 %%{init: {"flowchart": {"defaultRenderer": "elk"}} }%%
 
+15[Add reverse proxy example]
+style 15 stroke: DodgerBlue
 16[Use float-abi=hard on armv7hf]
 style 16 stroke: GoldenRod
 18[Add related projects section]
@@ -228,6 +230,22 @@ mdb-one --> mdb-zero
 mdb-one --> mdb-safety
 mdb-one --> mdb-publish
 mdb-one --> mdb-stable
+end
+
+subgraph reverse-proxy
+%% When developing a full stack app it is often faster to deploy everything on
+%% host but this becomes difficult if the frontend tries to use APIs from the
+%% device other than those provided by the app. One solution is proxying unknown
+%% requests to a device that can handle them.
+reverse-proxy-fallback[Proxy unknown requests on host]
+%% Without a signal handler for SIGINT the process exits without unwinding and
+%% running any drop implementations. Though programs should be able to recover
+%% from a dirty shutdown, having a clean shutdown often makes starting again
+%% cheaper.
+reverse-proxy-signals[Handle signals]
+
+reverse-proxy-fallback --> 15
+reverse-proxy-signals --> 15
 end
 
 subgraph vapix
