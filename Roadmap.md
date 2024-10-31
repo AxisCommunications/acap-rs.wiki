@@ -29,6 +29,9 @@ prioritized-- order ( - only prerequisite) --> done
 %% other but to build a tall DAG is easier to view than a wide DAG and indicating the
 %% order in which I would undertake activities makes is easier to see how far away they
 %% are.
+%% Expressing these constraints wherever I have an opinion would not be helpful
+%% with the current tools and they are added sparsely in order to connect
+%% would-be components.
 other-. prio ( ritization ) .-> started
 
 internal[activity or artifact]
@@ -274,6 +277,9 @@ concurrent --> 119
 bypass-ec --> 119
 bypass-mp --> 119
 schema-validation --> 119
+licensekey-one -. prio .-> reverse-proxy-signals
+licensekey-one --> crate-names
+52 -. prio .-> licensekey-one
 arch-template --> 52
 lic-template --> lic-script
 lic-script -.-> 119
@@ -283,7 +289,6 @@ x86 -. prio .-> debian
 make -. prio .-> debian
 ubuntu -. prio .-> arch-template
 ubuntu -. prio .-> dm-12
-ubuntu -. prio .-> licensekey-one
 ubuntu -. prio .-> axstorage-one
 ubuntu -. prio .-> mdb-one
 ubuntu -.-> debian
