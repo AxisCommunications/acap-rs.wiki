@@ -64,7 +64,7 @@ style 46 stroke: DodgerBlue
 52[Architecture example]
 style 52 stroke: GoldenRod
 61[Improve README]
-style 61 stroke: GoldenRod
+style 61 stroke: DodgerBlue
 80[add certificate management and MQTT APIs]
 style 80 stroke: GoldenRod
 96[Improve mdb]
@@ -275,6 +275,7 @@ mdb-one -- order --> loading-one
 rootless --> 119
 concurrent --> 119
 bypass-ec --> 119
+bypass-mp -. prio .-> 61
 bypass-mp --> 119
 schema-validation --> 119
 licensekey-one -. prio .-> reverse-proxy-signals
